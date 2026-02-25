@@ -1,0 +1,239 @@
+/* ResultsDashboard.css — Full-width dashboard grid */
+
+.dash {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: fade-up 0.4s ease-out;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Insight banner ────────────────────────────────────────────────────── */
+
+.dash__insight {
+  background: linear-gradient(135deg, #1e2a3a 0%, #2d3f54 100%);
+  color: #fff;
+  padding: 32px;
+}
+
+.dash__insight-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.dash__topic-row {
+  flex-shrink: 0;
+  max-width: 280px;
+}
+
+.dash__topic-label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+}
+
+.dash__topic-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4px;
+}
+
+.dash__core {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash__core-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.dash__core-badge svg { color: #f59e0b; }
+
+.dash__core-text {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* ── Format nav ────────────────────────────────────────────────────────── */
+
+.dash__nav {
+  display: flex;
+  gap: 4px;
+  padding: 12px 32px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+  position: sticky;
+  top: 48px;
+  z-index: 7;
+}
+
+.dash__nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.dash__nav-btn:hover {
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+}
+
+.dash__nav-btn--active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.dash__nav-btn--active svg { color: #fff; }
+
+/* ── Cards grid ────────────────────────────────────────────────────────── */
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  padding: 24px 32px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dash__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.dash__card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.dash__card--expanded {
+  grid-column: 1 / -1;
+}
+
+.dash__card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  background: var(--color-surface-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background var(--transition-fast);
+}
+
+.dash__card-header:hover { background: var(--color-border-light); }
+
+.dash__card-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dash__card-label { flex: 1; text-align: left; }
+
+.dash__card-chevron {
+  transition: transform var(--transition-base);
+  color: var(--color-text-muted);
+}
+
+.dash__card-chevron--open { transform: rotate(180deg); }
+
+.dash__card-body { padding: 16px 18px; }
+
+.dash__card-text {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-text);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* ── Raw audience (collapsible) ────────────────────────────────────────── */
+
+.dash__card-raw {
+  padding: 12px 18px;
+  background: var(--color-primary-ghost);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.dash__card-raw-label {
+  display: block;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.dash__card-raw-text {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--color-text);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .dash__insight { padding: 20px 16px; }
+  .dash__insight-inner { flex-direction: column; gap: 16px; }
+  .dash__topic-row { max-width: 100%; }
+  .dash__nav { padding: 10px 16px; overflow-x: auto; }
+  .dash__grid { padding: 16px; grid-template-columns: 1fr; }
+  .dash__card--expanded { grid-column: auto; }
+}
